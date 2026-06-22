@@ -18,7 +18,7 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Bison AI Operations",
+  title: "AI Operations",
   description:
     "AI Operations Command Center — fleet optimization, disruption recovery, and retention intelligence demo.",
 };

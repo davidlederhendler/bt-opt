@@ -133,6 +133,18 @@ function buildDrivers(): Driver[] {
     list.push(makeDriver(rng, code, name));
     n++;
   }
+
+  // Ensure a credible cluster of high-risk drivers behind Maya for the story.
+  const ranked = list
+    .filter((d) => d.driverCode !== "D-014")
+    .sort((a, b) => b.retentionRiskScore - a.retentionRiskScore);
+  [71, 68, 65, 63].forEach((score, i) => {
+    const d = ranked[i];
+    if (!d) return;
+    d.retentionRiskScore = score;
+    d.retentionRiskLevel = riskLevel(score);
+    if (d.homeTimeScore > 45) d.homeTimeScore = 36;
+  });
   return list;
 }
 
@@ -456,7 +468,7 @@ export function getKpis(): Kpis {
   const inFlightCost = inFlight.reduce((s, l) => s + l.cost, 0);
   const inFlightMiles = inFlight.reduce((s, l) => s + l.routeMiles, 0);
 
-  const projectedWeeklySavings = round(inFlightCost * 0.12);
+  const projectedSavingsAnnual = round(inFlightCost * 0.12 * 52);
   const fuelSavedGallons = round((inFlightMiles * MILES_REDUCTION_TARGET) / 6.6);
   const co2ReducedKg = round(fuelSavedGallons * EMISSIONS_FACTOR_KG_PER_GALLON);
 
@@ -473,7 +485,7 @@ export function getKpis(): Kpis {
     activeLoads: inFlight.length,
     atRiskLoads: atRisk.length,
     onTimeForecastPct,
-    projectedWeeklySavings,
+    projectedSavingsAnnual,
     fuelSavedGallons,
     co2ReducedKg,
     retentionAlerts: getRetentionAlerts().length,

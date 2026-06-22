@@ -27,8 +27,8 @@ export default function ModulePlaceholder({
           {label}
         </h1>
         <p className="mt-2 text-sm text-muted">
-          This module is part of a later phase of the build. We&rsquo;re shipping
-          the demo phase by phase — the Command Center is live now.
+          This workspace is part of the operations suite. The Command Center is
+          fully live — more modules are coming online here.
         </p>
         <Link
           href="/command-center"

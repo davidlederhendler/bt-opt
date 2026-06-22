@@ -2,10 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Calendar, ChevronDown, GitCompareArrows, Menu, Search } from "lucide-react";
-import { NAV, ROLES, WORKSPACE } from "@/lib/constants";
+import { ChevronDown, GitCompareArrows, Menu, Search } from "lucide-react";
+import { NAV, ROLES } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { useRole } from "./role-context";
+import { TopStatus } from "./top-status";
 
 function useClickOutside(onClose: () => void) {
   const ref = useRef<HTMLDivElement>(null);
@@ -24,7 +25,6 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
   const { role, setRole } = useRole();
   const [roleOpen, setRoleOpen] = useState(false);
   const [jumpOpen, setJumpOpen] = useState(false);
-  const [dateRange, setDateRange] = useState("This week");
   const [scenario, setScenario] = useState("Live plan");
 
   const roleRef = useClickOutside(() => setRoleOpen(false));
@@ -41,27 +41,7 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
         <Menu className="h-5 w-5" />
       </button>
 
-      <div className="hidden items-center gap-2 rounded-lg bg-surface/60 px-3 py-1.5 text-sm text-muted sm:flex">
-        <span className="h-2 w-2 rounded-full bg-ok" />
-        {WORKSPACE.workspace}
-      </div>
-
-      {/* Date selector */}
-      <label className="hidden items-center gap-2 rounded-lg border border-white/[0.07] bg-surface/40 px-2.5 py-1.5 text-sm text-muted md:flex">
-        <Calendar className="h-4 w-4 text-faint" />
-        <select
-          value={dateRange}
-          onChange={(e) => setDateRange(e.target.value)}
-          className="bg-transparent text-ink outline-none"
-          aria-label="Date range"
-        >
-          {["Today", "This week", "This month", "This quarter"].map((o) => (
-            <option key={o} className="bg-panel text-ink">
-              {o}
-            </option>
-          ))}
-        </select>
-      </label>
+      <TopStatus />
 
       <div className="ml-auto flex items-center gap-2">
         {/* Scenario selector */}
@@ -106,11 +86,6 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
                 >
                   <item.icon className="h-4 w-4 text-faint" />
                   {item.label}
-                  {!item.ready && (
-                    <span className="ml-auto text-[10px] uppercase text-faint">
-                      soon
-                    </span>
-                  )}
                 </button>
               ))}
             </div>

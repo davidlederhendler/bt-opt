@@ -46,10 +46,10 @@ export function KpiGrid({ kpis }: { kpis: Kpis }) {
       <MetricCard
         index={3}
         label="Projected savings"
-        value={kpis.projectedWeeklySavings}
+        value={kpis.projectedSavingsAnnual}
         format={(n) => formatCurrency(n, true)}
         icon={PiggyBank}
-        footer="per week, optimized"
+        footer="annualized run-rate"
         accent
       />
       <MetricCard

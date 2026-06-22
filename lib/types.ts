@@ -114,7 +114,7 @@ export interface Kpis {
   activeLoads: number;
   atRiskLoads: number;
   onTimeForecastPct: number;
-  projectedWeeklySavings: number;
+  projectedSavingsAnnual: number;
   fuelSavedGallons: number;
   co2ReducedKg: number;
   retentionAlerts: number;

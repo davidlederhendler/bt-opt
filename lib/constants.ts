@@ -18,10 +18,8 @@ import {
 } from "lucide-react";
 
 export const WORKSPACE = {
-  appName: "Bison AI Operations",
+  appName: "AI Operations",
   workspace: "Demo Fleet Network",
-  tagline: "It's easier to invent the future than to predict it.",
-  taglineAttribution: "Alan Kay",
 };
 
 export const EMISSIONS_FACTOR_KG_PER_GALLON = 10.18; // diesel
@@ -73,8 +71,12 @@ export interface NavItem {
   href: string;
   label: string;
   icon: LucideIcon;
-  ready: boolean;
   roles: RoleId[]; // roles that emphasize this item
+}
+
+export interface NavSection {
+  title: string;
+  items: NavItem[];
 }
 
 const ALL: RoleId[] = [
@@ -85,28 +87,60 @@ const ALL: RoleId[] = [
   "analyst",
 ];
 
-export const NAV: NavItem[] = [
-  { href: "/command-center", label: "Command Center", icon: LayoutDashboard, ready: true, roles: ALL },
-  { href: "/fleet", label: "Fleet Operations", icon: Truck, ready: false, roles: ["dispatcher", "executive"] },
-  { href: "/optimization", label: "Optimization Lab", icon: SlidersHorizontal, ready: false, roles: ["dispatcher", "analyst"] },
-  { href: "/disruptions", label: "Disruptions", icon: TriangleAlert, ready: false, roles: ["dispatcher", "executive"] },
-  { href: "/scheduling", label: "Scheduling", icon: CalendarClock, ready: false, roles: ["dispatcher", "driver_manager"] },
-  { href: "/retention", label: "Retention", icon: HeartPulse, ready: false, roles: ["driver_manager", "executive"] },
-  { href: "/hiring", label: "Hiring", icon: UserPlus, ready: false, roles: ["driver_manager"] },
-  { href: "/maintenance", label: "Maintenance", icon: Wrench, ready: false, roles: ["maintenance"] },
-  { href: "/fuel-carbon", label: "Fuel & Carbon", icon: Leaf, ready: false, roles: ["executive", "maintenance"] },
-  { href: "/voice-insights", label: "Voice Insights", icon: AudioLines, ready: false, roles: ["driver_manager", "analyst"] },
-  { href: "/scenarios", label: "Scenarios", icon: GitCompareArrows, ready: false, roles: ["executive", "dispatcher"] },
-  { href: "/ai-readiness", label: "AI Readiness", icon: Rocket, ready: false, roles: ["analyst", "executive"] },
-  { href: "/data", label: "Data & Imports", icon: Database, ready: false, roles: ["analyst"] },
-  { href: "/integrations", label: "Integrations", icon: Plug, ready: false, roles: ["analyst"] },
+export const NAV_SECTIONS: NavSection[] = [
+  {
+    title: "Overview",
+    items: [
+      { href: "/command-center", label: "Command Center", icon: LayoutDashboard, roles: ALL },
+    ],
+  },
+  {
+    title: "Operations",
+    items: [
+      { href: "/disruptions", label: "Disruptions", icon: TriangleAlert, roles: ["dispatcher", "executive"] },
+      { href: "/optimization", label: "Optimization Lab", icon: SlidersHorizontal, roles: ["dispatcher", "analyst"] },
+      { href: "/fleet", label: "Fleet Operations", icon: Truck, roles: ["dispatcher", "executive"] },
+      { href: "/scheduling", label: "Scheduling", icon: CalendarClock, roles: ["dispatcher", "driver_manager"] },
+    ],
+  },
+  {
+    title: "Workforce",
+    items: [
+      { href: "/retention", label: "Retention", icon: HeartPulse, roles: ["driver_manager", "executive"] },
+      { href: "/hiring", label: "Hiring", icon: UserPlus, roles: ["driver_manager"] },
+      { href: "/voice-insights", label: "Voice Insights", icon: AudioLines, roles: ["driver_manager", "analyst"] },
+    ],
+  },
+  {
+    title: "Assets & Sustainability",
+    items: [
+      { href: "/maintenance", label: "Maintenance", icon: Wrench, roles: ["maintenance"] },
+      { href: "/fuel-carbon", label: "Fuel & Carbon", icon: Leaf, roles: ["executive", "maintenance"] },
+    ],
+  },
+  {
+    title: "Intelligence",
+    items: [
+      { href: "/scenarios", label: "Scenarios", icon: GitCompareArrows, roles: ["executive", "dispatcher"] },
+      { href: "/ai-readiness", label: "AI Readiness", icon: Rocket, roles: ["analyst", "executive"] },
+    ],
+  },
+  {
+    title: "Data & Setup",
+    items: [
+      { href: "/data", label: "Data & Imports", icon: Database, roles: ["analyst"] },
+      { href: "/integrations", label: "Integrations", icon: Plug, roles: ["analyst"] },
+    ],
+  },
 ];
+
+export const NAV: NavItem[] = NAV_SECTIONS.flatMap((s) => s.items);
 
 export interface DtweDef {
   category: ConstraintCategory;
   letter: "D" | "T" | "W" | "E";
   label: string;
-  colorVar: string; // tailwind text/bg token suffix
+  colorVar: string;
   hex: string;
 }
 
